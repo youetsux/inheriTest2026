@@ -7,8 +7,8 @@ class Hanabe :
 {
 public:
 	//Hanabe(std::string typeName);
-	Hanabe(Vec2 pos, std::string typeName);
-	Hanabe(float x, float y, std::string typeName);
+	Hanabe(Vec2 pos);
+	Hanabe(float x, float y);
 	~Hanabe();
 	void Update() override;
 	void Draw() override;

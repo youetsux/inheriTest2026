@@ -11,6 +11,8 @@
 namespace
 {
 	const int BGCOLOR[3] = {192, 163, 202}; // ”wŒiF{ 255, 250, 205 }; // ”wŒiF
+	//const int BGCOLOR[3] = { 0, 0, 0 }; // ”wŒiF{ 255, 250, 205 }; // ”wŒiF
+
 	int crrTime;
 	int prevTime;
 	//Player* player = nullptr;
@@ -43,7 +45,7 @@ void BeamVSEnemyA()
 		return;
 	for (auto& beam : beams)
 	{
-		if (beam != nullptr)
+		if (beam != nullptr && beam->IsAlive())
 		{
 			for (auto& elm : objList)
 			{
@@ -60,6 +62,9 @@ void BeamVSEnemyA()
 					float distance = diff.Length();
 					if (distance < 16.0f)
 					{
+						objList.push_back(
+							new Hanabe(enemyCenter)
+						);
 						elm->Dead();
 						beam->Dead();
 					}
@@ -89,7 +94,7 @@ void BeamVSEnemyB()
 		return;
 	for (auto& beam : beams)
 	{
-		if (beam != nullptr)
+		if (beam != nullptr && beam->IsAlive())
 		{
 			for (auto& elm : objList)
 			{
@@ -105,13 +110,13 @@ void BeamVSEnemyB()
 					Vec2 diff = Vec2(enemyCenter.x - beamCenter.x, enemyCenter.y - beamCenter.y);
 					float distance = diff.Length();
 					if (distance < 16.0f)
-					{
+					{		
+						objList.push_back(
+							new Hanabe(enemyCenter)
+						);
 						elm->Dead();
 						beam->Dead();
-			objList.push_back(
-				new Hanabe(enemyCenter,
-					"Hanabe")
-			);
+
 					}
 				}
 			}
